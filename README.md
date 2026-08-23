@@ -1,19 +1,22 @@
 # ora-releases
 
-Ora 的构建产物。**源码不在这里** —— 在私有的 `KristampsWong/ora`。
+Build artifacts for Ora. **The source is not here** — it lives in the private
+`KristampsWong/ora`.
 
-这个仓库只有一个用途：托管 release 资产，并因此成为已安装的 app 读取的
-**自动更新源**。它必须是公开的 —— app 拉更新时不带任何凭据，私有仓库的
-release 资产无 token 不可达。
+This repository has exactly one job: host release assets, and thereby serve as the
+**auto-update feed** that installed copies of the app read. It has to be public —
+the app carries no credentials when it checks for updates, and release assets on a
+private repository are unreachable without a token.
 
-每个版本的资产：
+Per-release assets:
 
-| 文件 | 谁用 |
+| File | Who uses it |
 |---|---|
-| `Ora-<版本>-arm64.dmg` | 新用户下载安装 |
-| `Ora-<版本>-arm64-mac.zip` | **老用户自动更新真正下载的那个**（Squirrel.Mac 只认 zip） |
-| `latest-mac.yml` | 更新源清单，app 每 6 小时拉一次 |
+| `Ora-<version>-arm64.dmg` | New users downloading and installing |
+| `Ora-<version>-arm64-mac.zip` | **What existing users actually download to update** (Squirrel.Mac only accepts zips) |
+| `latest-mac.yml` | The update manifest, fetched by the app every 6 hours |
 
-发版由源码仓库的 `scripts/release.sh` 完成（本地跑，签名和公证都在开发机上），
-不要手工在这里创建 release —— 手工建的 release 不会有 `latest-mac.yml`，
-表现是所有已装用户静默地永远收不到更新。
+Releases are cut by `scripts/release.sh` in the source repository — run locally,
+so that signing and notarization stay on the development machine. Do **not**
+create releases here by hand: a hand-made release has no `latest-mac.yml`, and the
+symptom is that every installed user silently stops receiving updates.
